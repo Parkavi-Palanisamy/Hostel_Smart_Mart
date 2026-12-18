@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hostel Smart Mart — Fresh. Fast. Campus-Ready.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Hero Poster Section matching reference layout -->
+    <header class="hero-card">
+      <div class="hero-left">
+        <div class="brand-header">
+          <div class="logo-emblem" aria-label="Hostel Smart Mart Logo">
+            <svg viewBox="0 0 120 120" class="emblem-svg">
+              <defs>
+                <path id="topArc" d="M 18,60 A 42,42 0 1,1 102,60" />
+                <path id="bottomArc" d="M 104,64 A 44,44 0 1,1 16,64" />
+              </defs>
+              <text class="arc-text-top">
+                <textPath href="#topArc" startOffset="50%" text-anchor="middle">
+                  HOSTEL MART
+                </textPath>
+              </text>
+              <circle cx="60" cy="60" r="28" fill="none" stroke="#1F3D47" stroke-width="2.5" />
+              <path d="M44 62 L60 44 L76 62 M48 62 V74 H72 V62 M55 74 V65 H65 V74" fill="none" stroke="#1F3D47" stroke-width="2.5" stroke-linejoin="round" />
+              <text class="arc-text-bottom">
+                <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">
+                  SMART CAMPUS STORE
+                </textPath>
+              </text>
+            </svg>
+          </div>
+          <button class="cart-trigger" id="openCartBtn" type="button">
+            Cart (<span id="cartCount">0</span>)
+          </button>
+        </div>
+
+        <div class="hero-copy">
+          <p class="script-eyebrow">More Than Just a <span class="heart-mark">♡</span></p>
+          <h1 class="display-title">HOSTEL<br />SMART MART</h1>
+          <div class="sub-badge">IT'S YOUR <span>HOME</span> STORE</div>
+          <p class="hero-desc">
+            A Safe, Fast &amp; Affordable Mini-Mart for Every Student.
+          </p>
+          <button class="dark-pill-btn" id="shopNowBtn" type="button">
+            Order. Pickup. Enjoy.
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="curved-accent"></div>
+        <div class="hero-image-frame">
+          <img
+            src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=80"
+            alt="Hostel Smart Mart fresh essentials"
+          />
+        </div>
+        <div class="priority-seal">
+          <span class="seal-heart">♡</span>
+          <span class="seal-script">Your Comfort,</span>
+          <span class="seal-caps">OUR PRIORITY</span>
+          <span class="seal-flourish">─── ♡ ───</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 5 Circular Feature/Category Badges matching reference -->
+    <section class="feature-row" aria-label="Quick Categories">
+      <button class="feature-circle active" data-category="All" type="button">
+        <div class="circle-icon">🛍️</div>
+        <span>All<br />Items</span>
+      </button>
+      <button class="feature-circle" data-category="Snacks & Drinks" type="button">
+        <div class="circle-icon">☕</div>
+        <span>Snacks &amp;<br />Drinks</span>
+      </button>
+      <button class="feature-circle" data-category="Instant Food" type="button">
+        <div class="circle-icon">🍜</div>
+        <span>Instant<br />Food</span>
+      </button>
+      <button class="feature-circle" data-category="Stationery" type="button">
+        <div class="circle-icon">📓</div>
+        <span>Study<br />Stationery</span>
+      </button>
+      <button class="feature-circle" data-category="Daily Essentials" type="button">
+        <div class="circle-icon">🧴</div>
+        <span>Daily<br />Essentials</span>
+      </button>
+      <button class="feature-circle" data-category="Quick Pickup" type="button">
+        <div class="circle-icon">⚡</div>
+        <span>Quick<br />Pickup</span>
+      </button>
+    </section>
+
+    <!-- Rounded Bottom Contact / Info Bar matching reference -->
+    <section class="contact-banner">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <span class="contact-label">WHATSAPP / ORDER DESK</span>
+          <strong class="contact-value">+91 98765 43210</strong>
+        </div>
+      </div>
+      <div class="contact-divider"></div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <span class="contact-label">HOSTEL PICKUP COUNTER</span>
+          <strong class="contact-value">Ground Floor, Block A — Open 7 AM to 11 PM</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Product Catalog -->
+    <main class="catalog-section" id="catalogSection">
+      <div class="catalog-header">
+        <div>
+          <p class="section-script">Fresh Stock Daily</p>
+          <h2 class="section-title">Browse Hostel Essentials</h2>
+        </div>
+        <div class="search-wrap">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search chips, noodles, pens..."
+            aria-label="Search products"
+          />
+        </div>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+    </main>
+
+    <!-- Recent Orders -->
+    <section class="orders-section">
+      <div class="catalog-header">
+        <div>
+          <p class="section-script">Live Tracker</p>
+          <h2 class="section-title">Recent Hostel Orders</h2>
+        </div>
+      </div>
+      <div id="ordersList" class="orders-list"></div>
+    </section>
+  </div>
+
+  <!-- Slide-over Cart Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="drawer-header">
+      <h3>Your Smart Cart</h3>
+      <button class="close-btn" id="closeCartBtn" type="button">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <form class="checkout-form" id="checkoutForm">
+      <div class="total-row">
+        <span>Total Payable</span>
+        <strong id="cartTotal">₹0.00</strong>
+      </div>
+      <input
+        type="text"
+        id="studentName"
+        placeholder="Your Name (e.g., Parkavi)"
+        required
+      />
+      <input
+        type="text"
+        id="roomNumber"
+        placeholder="Hostel Room No. (e.g., A-204)"
+        required
+      />
+      <button class="dark-pill-btn full-width" type="submit">
+        Confirm Pickup Order
+      </button>
+      <p class="checkout-msg" id="checkoutMsg"></p>
+    </form>
+  </aside>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
